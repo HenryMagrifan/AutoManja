@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auto Manja — Jasa Servis Mobil Modern & Terpercaya</title>
+  <meta name="description" content="Auto Manja: Bengkel & jasa servis mobil panggilan/di bengkel. Tune-up, ganti oli, rem, AC, kelistrikan, dan detailing. Booking online, cepat & transparan." />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: {
+              DEFAULT: '#F59E0B',  /* amber-500 — nuansa otomotif (kuning/amber) */
+              dark: '#D97706',     /* amber-600 */
+              light: '#FDE68A'     /* amber-200 */
+            }
+          },
+          boxShadow: {
+            glow: '0 0 0 6px rgb(245 158 11 / 12%)',
+          },
+          keyframes: {
+            'pulse-glow': {
+              '0%,100%': { boxShadow: '0 0 0 0 rgba(245,158,11,0.35)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(245,158,11,0.0)' }
+            }
+          },
+          animation: {
+            'pulse-glow': 'pulse-glow 2.2s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark light; }
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-display antialiased">
+  <!-- Top Bar -->
+  <div class="bg-slate-900/70 backdrop-blur supports-[backdrop-filter]:bg-slate-900/40 text-xs md:text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <p class="text-slate-300">Diskon Opening! Gratis pemeriksaan 15 poin untuk booking online.</p>
+      <a href="#booking" class="inline-flex items-center gap-2 text-brand hover:text-brand-light transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="1.5" d="M8 12h8m-8 0l3-3m-3 3l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Booking sekarang
+      </a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="inline-flex w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-amber-300 items-center justify-center shadow-glow">
+          <!-- Simple wheel/gear icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.936a7.5 7.5 0 0 0 .05-.936 7.5 7.5 0 0 0-.05-.936l2.037-1.587a.5.5 0 0 0 .121-.631l-1.93-3.342a.5.5 0 0 0-.607-.224l-2.4.964a7.52 7.52 0 0 0-1.62-.936l-.363-2.55A.5.5 0 0 0 13.9 1h-3.8a.5.5 0 0 0-.494.428l-.363 2.55a7.52 7.52 0 0 0-1.62.936l-2.4-.964a.5.5 0 0 0-.607.224L2.686 7.07a.5.5 0 0 0 .121.631L4.844 9.29a7.5 7.5 0 0 0 0 1.852L2.807 12.73a.5.5 0 0 0-.121.631l1.93 3.342a.5.5 0 0 0 .607.224l2.4-.964c.5.38 1.04.698 1.62.936l.363 2.55a.5.5 0 0 0 .494.428h3.8a.5.5 0 0 0 .494-.428l.363-2.55c.58-.238 1.12-.556 1.62-.936l2.4.964a.5.5 0 0 0 .607-.224l1.93-3.342a.5.5 0 0 0-.121-.631l-2.037-1.587ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight">AUTO MANJA</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a class="hover:text-white" href="#layanan">Layanan</a>
+        <a class="hover:text-white" href="#keunggulan">Keunggulan</a>
+        <a class="hover:text-white" href="#harga">Harga</a>
+        <a class="hover:text-white" href="#testimoni">Testimoni</a>
+        <a class="hover:text-white" href="#booking">Booking</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="hidden md:inline-flex px-4 py-2 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition shadow-glow">Booking Sekarang</a>
+        <button id="menuBtn" class="md:hidden inline-flex w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 items-center justify-center">
+          <span class="sr-only">Toggle menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/5">
+      <div class="px-4 py-3 grid gap-2 text-slate-300 text-sm">
+        <a class="hover:text-white" href="#layanan">Layanan</a>
+        <a class="hover:text-white" href="#keunggulan">Keunggulan</a>
+        <a class="hover:text-white" href="#harga">Harga</a>
+        <a class="hover:text-white" href="#testimoni">Testimoni</a>
+        <a class="hover:text-white" href="#booking">Booking</a>
+        <a href="#" data-cta data-section="Navbar Mobile" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Chat WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative">
+    <div class="absolute inset-0 -z-10">
+      <img src="https://images.unsplash.com/photo-1515923162046-656b62b89da5?q=80&w=1920&auto=format&fit=crop" alt="" class="w-full h-full object-cover opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950 to-slate-950"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-20 md:py-28">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brand">
+          • Bengkel Modern • Teknisi Bersertifikat
+        </span>
+        <h1 class="mt-4 text-4xl md:text-6xl font-extrabold leading-tight">
+          Servis Mobil Tanpa Drama. <span class="text-brand">Auto Manja</span> Aja!
+        </h1>
+        <p class="mt-5 text-slate-300 text-lg">
+          Dari ganti oli sampai kelistrikan kompleks, kami tangani cepat, transparan, dan bergaransi.
+          Pilih datang ke bengkel atau <em>home service</em>.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#booking" class="px-5 py-3 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition shadow-glow">Booking Servis</a>
+          <a href="#" data-cta data-section="Hero" class="px-5 py-3 rounded-xl border border-white/10 hover:border-brand hover:text-brand transition">Chat WhatsApp</a>
+        </div>
+        <div class="mt-8 flex items-center gap-6 text-sm text-slate-400">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2L3 6.5v11L11.99 22 21 17.5v-11L11.99 2zm0 2.18l6.5 3.25v.1l-6.5 3.4-6.5-3.4v-.1l6.5-3.25zM5 9.36l6 3.13v7.02l-6-3.22V9.36zm14 0v6.93l-6 3.22v-7.02l6-3.13z"/></svg>
+            Garansi Pekerjaan
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 019 9c0 7-9 13-9 13S3 17 3 10a9 9 0 019-9zm0 11.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+            Jemput-Antar Gratis*
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 012 2v3H3V5a2 2 0 012-2zm-2 8h18v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6z"/></svg>
+            Pembayaran Non-Tunai
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-extrabold">Layanan Populer</h2>
+          <p class="mt-2 text-slate-400">Pilih layanan, atur jadwal, dan biarkan teknisi kami bekerja.</p>
+        </div>
+        <a href="#booking" class="hidden md:inline-flex px-4 py-2 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Booking Cepat</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card -->
+        <article class="rounded-2xl bg-slate-900/50 border border-white/5 p-6 hover:border-brand/60 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-brand text-slate-950 inline-flex items-center justify-center">
+              <!-- Oil -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 011 1v2h3a1 1 0 110 2h-1l-2.2 3.3A5 5 0 0011 12a5 5 0 00-4.8 3.3L5 18H3a1 1 0 110-2h1.4l.9-2.6A7 7 0 0111 10c.9 0 1.8.2 2.6.5L16 8V4a1 1 0 011-1z"/></svg>
+            </span>
+            <h3 class="text-lg font-bold">Ganti Oli & Filter</h3>
+          </div>
+          <p class="mt-3 text-slate-400">Pakai oli berkualitas & pengingat servis otomatis.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Pesan</a>
+            <a href="#" data-cta data-section="Layanan: Ganti Oli" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Chat</a>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-slate-900/50 border border-white/5 p-6 hover:border-brand/60 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-brand text-slate-950 inline-flex items-center justify-center">
+              <!-- Brake -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10A10.011 10.011 0 0012 2zm0 4a6 6 0 016 6 5.994 5.994 0 01-3.516 5.407L9.593 9.516A5.994 5.994 0 0112 6z"/></svg>
+            </span>
+            <h3 class="text-lg font-bold">Rem & Suspensi</h3>
+          </div>
+          <p class="mt-3 text-slate-400">Cek kanvas, cakram, minyak rem, & balancing.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Pesan</a>
+            <a href="#" data-cta data-section="Layanan: Rem" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Chat</a>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-slate-900/50 border border-white/5 p-6 hover:border-brand/60 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-brand text-slate-950 inline-flex items-center justify-center">
+              <!-- AC -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v5H3V6zm0 7h18v5a3 3 0 01-3 3H6a3 3 0 01-3-3v-5z"/></svg>
+            </span>
+            <h3 class="text-lg font-bold">AC & Pendingin</h3>
+          </div>
+          <p class="mt-3 text-slate-400">Cuci evaporator, isi freon, cek kompresor & blower.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Pesan</a>
+            <a href="#" data-cta data-section="Layanan: AC" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Chat</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section id="keunggulan" class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-extrabold">Kenapa pilih Auto Manja?</h2>
+          <p class="mt-3 text-slate-400">Kami menggabungkan standar bengkel resmi dengan fleksibilitas bengkel modern.</p>
+          <ul class="mt-6 grid gap-4">
+            <li class="flex gap-3">
+              <span class="w-9 h-9 rounded-lg bg-brand text-slate-950 inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <div>
+                <p class="font-semibold">Diagnosa Transparan</p>
+                <p class="text-slate-400 text-sm">Estimasi biaya & waktu jelas sebelum pengerjaan.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-9 h-9 rounded-lg bg-brand text-slate-950 inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <div>
+                <p class="font-semibold">Cepat & Terjadwal</p>
+                <p class="text-slate-400 text-sm">Booking online + pengingat servis berkala.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-9 h-9 rounded-lg bg-brand text-slate-950 inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v10H4z"/></svg>
+              </span>
+              <div>
+                <p class="font-semibold">Home Service</p>
+                <p class="text-slate-400 text-sm">Teknisi datang ke lokasi Anda (syarat & ketentuan berlaku).</p>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#booking" class="px-5 py-3 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Jadwalkan Servis</a>
+            <a href="#" data-cta data-section="Keunggulan" class="px-5 py-3 rounded-xl border border-white/10 hover:border-brand transition">Konsultasi Gratis</a>
+          </div>
+        </div>
+        <div class="rounded-3xl overflow-hidden border border-white/5">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover" alt="Auto detailing and service" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl md:text-4xl font-extrabold">Paket Harga</h2>
+        <p class="mt-3 text-slate-400">Harga referensi — cek final via chat sesuai jenis mobil & kondisi.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Basic -->
+        <div class="rounded-2xl bg-slate-900/50 border border-white/5 p-6 hover:border-brand/60 transition">
+          <p class="text-sm text-slate-400">Basic</p>
+          <h3 class="mt-2 text-3xl font-extrabold">Rp 350.000</h3>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>Ganti oli + filter</li>
+            <li>15 poin pengecekan</li>
+            <li>Pembersihan throttle body</li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Ambil Paket</a>
+            <a href="#" data-cta data-section="Harga: Basic" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Tanya Dulu</a>
+          </div>
+        </div>
+
+        <!-- Pro -->
+        <div class="rounded-2xl bg-slate-900/50 border-2 border-brand p-6 shadow-glow">
+          <p class="text-sm text-brand font-semibold">Rekomendasi</p>
+          <h3 class="mt-2 text-3xl font-extrabold">Rp 750.000</h3>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>Semua di Basic</li>
+            <li>Service rem ringan</li>
+            <li>Scanner OBD & reset reminder</li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Ambil Paket</a>
+            <a href="#" data-cta data-section="Harga: Pro" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Tanya Dulu</a>
+          </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="rounded-2xl bg-slate-900/50 border border-white/5 p-6 hover:border-brand/60 transition">
+          <p class="text-sm text-slate-400">Premium</p>
+          <h3 class="mt-2 text-3xl font-extrabold">Rp 1.250.000</h3>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>Semua di Pro</li>
+            <li>Servis AC ringan</li>
+            <li>Detailing interior</li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Ambil Paket</a>
+            <a href="#" data-cta data-section="Harga: Premium" class="px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni" class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl md:text-4xl font-extrabold">Apa kata pelanggan?</h2>
+        <p class="mt-3 text-slate-400">Rasa tenang setelah servis — itu tujuan kami.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <figure class="rounded-2xl bg-slate-900/50 border border-white/5 p-6">
+          <blockquote class="text-slate-300">“Booking mudah, dikerjakan cepat, dan mobil kembali halus.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">Retha — Toyota Yaris</figcaption>
+          <div class="mt-6"><a href="#" data-cta data-section="Testimoni" class="inline-flex px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Chat Konsultasi</a></div>
+        </figure>
+        <figure class="rounded-2xl bg-slate-900/50 border border-white/5 p-6">
+          <blockquote class="text-slate-300">“Detail penjelasan teknisinya bikin tenang. Transparan.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">Fajar — Honda Brio</figcaption>
+          <div class="mt-6"><a href="#booking" class="inline-flex px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Booking Sekarang</a></div>
+        </figure>
+        <figure class="rounded-2xl bg-slate-900/50 border border-white/5 p-6">
+          <blockquote class="text-slate-300">“Home service-nya nyaman, mobil selesai tanpa ribet.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">Dina — Suzuki Ertiga</figcaption>
+          <div class="mt-6"><a href="#" data-cta data-section="Testimoni" class="inline-flex px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Chat Konsultasi</a></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-extrabold">Booking Servis</h2>
+          <p class="mt-3 text-slate-400">Isi data berikut. Kami akan konfirmasi jadwal tercepat.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#" data-cta data-section="Booking: CTA" class="px-5 py-3 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Chat Admin</a>
+            <a href="#layanan" class="px-5 py-3 rounded-xl border border-white/10 hover:border-brand transition">Lihat Layanan</a>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="rounded-2xl bg-slate-900/60 border border-white/5 p-6 space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="grid gap-1 text-sm">
+              <span>Nama</span>
+              <input name="nama" required class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" placeholder="Nama lengkap" />
+            </label>
+            <label class="grid gap-1 text-sm">
+              <span>No. WhatsApp</span>
+              <input name="wa" required class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" placeholder="08xxxxxxxxxx" />
+            </label>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="grid gap-1 text-sm">
+              <span>Merek/Model</span>
+              <input name="mobil" required class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" placeholder="Toyota Avanza 2019" />
+            </label>
+            <label class="grid gap-1 text-sm">
+              <span>Jenis Servis</span>
+              <select name="servis" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand">
+                <option>Ganti Oli</option>
+                <option>Rem</option>
+                <option>AC</option>
+                <option>Tune-Up</option>
+                <option>Kelistrikan</option>
+                <option>Detailing</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="grid gap-1 text-sm">
+              <span>Tanggal</span>
+              <input type="date" name="tanggal" required class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" />
+            </label>
+            <label class="grid gap-1 text-sm">
+              <span>Waktu</span>
+              <input type="time" name="waktu" required class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" />
+            </label>
+          </div>
+
+          <label class="grid gap-1 text-sm">
+            <span>Catatan</span>
+            <textarea name="catatan" rows="3" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:outline-none focus:ring-2 focus:ring-brand" placeholder="Keluhan, lokasi, plat nomor, dsb."></textarea>
+          </label>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-5 py-3 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Kirim via WhatsApp</button>
+            <a href="#" data-cta data-section="Booking: Secondary" class="px-5 py-3 rounded-xl border border-white/10 hover:border-brand transition">Chat Admin</a>
+          </div>
+
+          <p class="text-xs text-slate-500">Dengan mengirim, Anda setuju pada kebijakan privasi & ketentuan layanan.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl md:text-4xl font-extrabold">Pertanyaan Umum</h2>
+        <p class="mt-3 text-slate-400">Masih ragu? Yuk tanya langsung tim kami.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <details class="rounded-2xl bg-slate-900/50 border border-white/5 p-6">
+          <summary class="cursor-pointer font-semibold">Apakah bisa home service?</summary>
+          <p class="mt-3 text-slate-400">Bisa. Lokasi dalam jangkauan tertentu, ada biaya kunjungan. Tanyakan area Anda via WhatsApp.</p>
+          <div class="mt-4"><a href="#" data-cta data-section="FAQ: Home Service" class="inline-flex px-4 py-2 rounded-lg border border-white/10 hover:border-brand transition">Cek Area</a></div>
+        </details>
+
+        <details class="rounded-2xl bg-slate-900/50 border border-white/5 p-6">
+          <summary class="cursor-pointer font-semibold">Garansi seperti apa?</summary>
+          <p class="mt-3 text-slate-400">Pekerjaan tertentu bergaransi hingga 14–30 hari sesuai kasus. Simpan invoice Anda.</p>
+          <div class="mt-4"><a href="#booking" class="inline-flex px-4 py-2 rounded-lg bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Klaim/Booking</a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-amber-300 items-center justify-center shadow-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.936a7.5 7.5 0 0 0 .05-.936 7.5 7.5 0 0 0-.05-.936l2.037-1.587a.5.5 0 0 0 .121-.631l-1.93-3.342a.5.5 0 0 0-.607-.224l-2.4.964a7.52 7.52 0 0 0-1.62-.936l-.363-2.55A.5.5 0 0 0 13.9 1h-3.8a.5.5 0 0 0-.494.428l-.363 2.55a7.52 7.52 0 0 0-1.62.936l-2.4-.964a.5.5 0 0 0-.607.224L2.686 7.07a.5.5 0 0 0 .121.631L4.844 9.29a7.5 7.5 0 0 0 0 1.852L2.807 12.73a.5.5 0 0 0-.121.631l1.93 3.342a.5.5 0 0 0 .607.224l2.4-.964c.5.38 1.04.698 1.62.936l.363 2.55a.5.5 0 0 0 .494.428h3.8a.5.5 0 0 0 .494-.428l.363-2.55c.58-.238 1.12-.556 1.62-.936l2.4.964a.5.5 0 0 0 .607-.224l1.93-3.342a.5.5 0 0 0-.121-.631l-2.037-1.587ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+          </span>
+          <span class="font-extrabold">AUTO MANJA</span>
+        </div>
+        <p class="mt-3 text-slate-400 text-sm max-w-lg">Servis mobil modern yang mengutamakan ketenangan Anda. © <span id="year"></span> Auto Manja.</p>
+      </div>
+      <div class="md:text-right">
+        <a href="#" data-cta data-section="Footer" class="inline-flex px-4 py-2 rounded-xl bg-brand text-slate-950 font-semibold hover:bg-brand-dark transition">Chat WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="waFloat" href="#" aria-label="Chat WhatsApp" class="fixed right-4 bottom-4 md:right-6 md:bottom-6 inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-green-500 text-white shadow-xl hover:scale-105 transition animate-pulse-glow">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20 12.04A8 8 0 0 1 8.32 19.6L4 20l1.42-4.14A8 8 0 1 1 20 12.04ZM7 17l.88-.26A6.5 6.5 0 1 0 6.5 7.5 6.45 6.45 0 0 0 16.5 14a.75.75 0 0 1-.11 1.1c-.3.24-.63.44-.98.6-3.05 1.37-6.8-.52-7.41-3.77-.04-.2.08-.39.27-.46l1.09-.4a.6.6 0 0 1 .75.34c.22.56.6 1.29 1.17 1.98.59.73 1.45 1.42 2.75 1.83.2.07.42 0 .54-.17l.51-.76a.6.6 0 0 1 .79-.17c.41.22.81.4 1.21.54a.6.6 0 0 1 .05 1.12C12.27 17.17 9.21 17.83 7 17Z"/></svg>
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    // ====== KONFIGURASI ======
+    const WHATSAPP_NUMBER = '6281234567890'; // GANTI ke nomor bisnis Anda (format internasional tanpa +)
+    const DEFAULT_MESSAGE = 'Halo Auto Manja! Saya ingin konsultasi/booking servis mobil.';
+
+    // Helper build URL WA
+    const buildWa = (msg = DEFAULT_MESSAGE) =>
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    document.getElementById('menuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileNav')?.classList.toggle('hidden');
+    });
+
+    // Daftarkan semua CTA ke WA
+    document.querySelectorAll('[data-cta]').forEach(el => {
+      const section = el.getAttribute('data-section') || 'Website';
+      el.setAttribute('href', buildWa(`Halo Auto Manja! (Dari: ${section}). Saya ingin bertanya/booking.`));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    });
+
+    // Floating button
+    const waFloat = document.getElementById('waFloat');
+    waFloat.setAttribute('href', buildWa());
+    waFloat.setAttribute('target', '_blank');
+    waFloat.setAttribute('rel', 'noopener');
+
+    // Submit booking -> kirim ke WhatsApp
+    document.getElementById('bookingForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = [
+        'Halo Auto Manja! Saya ingin booking servis.',
+        `Nama: ${data.nama || '-'}`,
+        `WA: ${data.wa || '-'}`,
+        `Mobil: ${data.mobil || '-'}`,
+        `Jenis Servis: ${data.servis || '-'}`,
+        `Jadwal: ${data.tanggal || '-'} ${data.waktu || ''}`,
+        `Catatan: ${data.catatan || '-'}`
+      ].join('%0A'); // linebreak WA
+
+      window.open(buildWa(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
